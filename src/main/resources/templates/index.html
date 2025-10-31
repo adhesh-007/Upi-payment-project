@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>UPI Payment System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 600px; width: 90%; }
+        h1 { color: #667eea; margin-bottom: 10px; text-align: center; }
+        p { text-align: center; color: #666; margin-bottom: 30px; }
+        .menu { display: grid; gap: 15px; }
+        .menu a { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; text-decoration: none; border-radius: 8px; text-align: center; font-weight: bold; transition: transform 0.2s; }
+        .menu a:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏦 UPI Payment System</h1>
+    <p>Secure Digital Wallet & Instant Fund Transfer</p>
+    <div class="menu">
+        <a href="/register-page">👤 User Registration</a>
+        <a href="/wallet/topup-page">💰 Top-Up Wallet</a>
+        <a href="/wallet/transfer-page">💸 Fund Transfer</a>
+        <a href="/wallet/billpay-page">📄 Bill Payment</a>
+        <a href="/transactions/history?userId=1">📊 Transaction History</a>
+    </div>
+</div>
+</body>
+</html>

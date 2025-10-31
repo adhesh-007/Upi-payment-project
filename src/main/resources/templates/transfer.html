@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fund Transfer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 500px; width: 90%; }
+        h2 { color: #667eea; margin-bottom: 30px; text-align: center; }
+        .alert { padding: 12px; margin-bottom: 20px; border-radius: 8px; text-align: center; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        label { display: block; margin-bottom: 5px; color: #333; font-weight: 500; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; transition: border-color 0.3s; }
+        input:focus { outline: none; border-color: #667eea; }
+        button { width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); }
+        .back { display: block; text-align: center; margin-top: 20px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>💸 Fund Transfer</h2>
+
+    <div th:if="${message}" class="alert success" th:text="${message}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form th:action="@{/web/wallet/transfer}" method="post">
+
+    <label>Sender User ID:</label>
+        <input type="number" name="senderUserId" required />
+
+        <label>Receiver Wallet Number:</label>
+        <input type="text" name="receiverWalletNumber" required placeholder="e.g., W1A2B3C4D5" />
+
+        <label>Amount:</label>
+        <input type="number" name="amount" step="0.01" min="1" required />
+
+        <label>Description (Optional):</label>
+        <input type="text" name="description" placeholder="Payment for..." />
+
+        <button type="submit">Transfer</button>
+    </form>
+    <a href="/" class="back">← Back to Home</a>
+</div>
+</body>
+</html>
